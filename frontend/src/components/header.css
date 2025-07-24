@@ -1,0 +1,48 @@
+#header-container {
+  height: 130px;
+  background-color: #9757D7;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  align-items: flex-start;
+  width: 100%;
+  font-size: 1.5rem;
+  padding-top: 1rem;
+  padding-right: 2rem;
+}
+#header-container button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+#header-container h1 {
+  font-size: 1.5rem; /* smaller header */
+  font-family: 'Red Rose', sans-serif;
+  color: white;
+  margin: 0;
+}
+#header-container button:hover {
+  background-color: #7845ac;
+}
+#header {
+  display: flex;
+  align-items: center;
+}
+.header-nav {
+  display: flex;
+  align-items: center;
+}
+.header-nav-buttons {
+  float: right;
+  display: flex;
+  gap: 1rem;
+  font-size: small;
+  padding-top: 15px;
+  margin-left: 10px;
+}
+h1 {
+  font-family: 'Red Rose', sans-serif;
+  color: white;
+  font-size: 2rem;  
+  font-weight: bold;
+}

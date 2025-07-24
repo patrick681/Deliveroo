@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Red+Rose:wght@300;400;700&display=swap');
+
+
+.footer-columns {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 2rem;
+  background-color: #9757D7; 
+  color: white;
+}
+
+.footer-columns > div {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #4b2b6b;
+  transition: background-color 0.3s ease;
+}
+
+.column-one {
+  flex: 3;
+  background-color: #9757D7;
+}
+
+.column-two {
+  flex: 1;
+  background-color: #9757D7;
+}
+
+.column-three {
+  flex: 2;
+  background-color: #9757D7;
+}
+
+.column-four {
+  flex: 1;
+  background-color: #9757D7;
+}
+
+/* Hover effect */
+.footer-columns > div:hover {
+  background-color: #8050b1;
+  color: rgb(219, 213, 213);
+}
+.column-one t {
+  font-family: 'red rose', sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.column-one p {
+  font-family: 'red rose', sans-serif;
+  font-size: .7rem;
+  margin-top: 0.5rem;
+  font-weight: 400;
+}
+
+/* Responsive stacking on small screens */
+@media (max-width: 768px) {
+  .footer-columns {
+    flex-direction: column;
+  }
+
+  .footer-columns > div {
+    flex: unset;
+    width: 100%;
+  }
+}

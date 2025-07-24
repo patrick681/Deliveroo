@@ -1,0 +1,14 @@
+.app-container {
+  font-family:'Red Rose', sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.body{
+  position: relative;
+  top: -70px;
+  margin-left: 40px;
+  margin-right: 40px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 30px;
+}
