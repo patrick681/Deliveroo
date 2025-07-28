@@ -1,6 +1,11 @@
 import { useState } from "react";
+import { useLocation } from 'react-router-dom';
+
 
 export default function CreateParcelPage() {
+  const location = useLocation();
+  const { pickup, dropoff } = location.state || {};
+
   const [form, setForm] = useState({
     sender: "",
     recipient: "",
@@ -33,7 +38,8 @@ export default function CreateParcelPage() {
               onChange={handleChange}
               className="w-full border p-2 rounded"
               required
-            />
+            /><p><strong>Pickup:</strong> {pickup?.name}</p>
+      <p><strong>Dropoff:</strong> {dropoff?.name}</p>
           </div>
         ))}
         <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded">

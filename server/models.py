@@ -1,7 +1,5 @@
-#server/models.py
-from app import db
-
-
+# server/models.py
+from extensions import db
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String, unique=True, nullable=False)

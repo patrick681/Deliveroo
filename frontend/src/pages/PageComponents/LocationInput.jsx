@@ -1,45 +1,60 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useState, useEffect } from 'react';
 
 function LocationInput({ label, onLocationSelect }) {
-  const inputRef = useRef(null);
-  const [value, setValue] = useState("");
+  const [input, setInput] = useState('');
+  const [suggestions, setSuggestions] = useState([]);
+  const [showDropdown, setShowDropdown] = useState(false);
 
   useEffect(() => {
-    if (!window.google) return;
-
-    const autocomplete = new window.google.maps.places.Autocomplete(inputRef.current);
-    
-    autocomplete.addListener("place_changed", () => {
-      const place = autocomplete.getPlace();
-      if (place.geometry) {
-        const locationData = {
-          address: place.formatted_address,
-          lat: place.geometry.location.lat(),
-          lng: place.geometry.location.lng(),
-        };
-
-        setValue(place.formatted_address);
-        onLocationSelect(locationData); // Send full object to parent
+    const fetchSuggestions = async () => {
+      if (input.length < 2) {
+        setSuggestions([]);
+        return;
       }
-    });
-  }, []);
 
-  const handleChange = (e) => {
-    setValue(e.target.value);
-    // Optional: Notify parent of text input changes
-    // onLocationSelect({ address: e.target.value });
+      try {
+        const res = await fetch(`http://localhost:5000/search_locations?q=${encodeURIComponent(input)}`);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          setSuggestions(data);
+          setShowDropdown(true);
+        }
+      } catch (error) {
+        console.error('Autocomplete error:', error);
+      }
+    };
+
+    const delay = setTimeout(fetchSuggestions, 400); // debounce
+    return () => clearTimeout(delay);
+  }, [input]);
+
+  const handleSelect = (loc) => {
+    setInput(loc.name);
+    setShowDropdown(false);
+    onLocationSelect(loc);
   };
 
   return (
-    <div className="location-input">
+    <div className="location-input" style={{ position: 'relative' }}>
       <label>{label}</label>
       <input
         type="text"
-        ref={inputRef}
-        placeholder={`Enter ${label.toLowerCase()} location`}
-        value={value}
-        onChange={handleChange}
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        onFocus={() => input && setShowDropdown(true)}
+        onBlur={() => setTimeout(() => setShowDropdown(false), 200)} // prevent flicker
+        placeholder="Search location..."
       />
+
+      {showDropdown && suggestions.length > 0 && (
+        <ul className={`dropdown ${showDropdown ? 'show' : ''}`}>
+          {suggestions.map((s, index) => (
+            <li key={index} onClick={() => handleSelect(s)}>
+              {s.name}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

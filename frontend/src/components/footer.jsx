@@ -4,7 +4,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-columns">
         <div className="column-one">
-          <t>Deliveroo</t>
+          <p>Deliveroo</p>
           <p>With the fastest parcel delivery times and the simplest user interface, Deliveroo is the best choice for your delivery needs.</p>
         </div>
         <div className="column-two">Column 2</div>
