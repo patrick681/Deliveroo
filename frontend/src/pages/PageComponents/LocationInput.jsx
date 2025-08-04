@@ -10,7 +10,7 @@ function LocationInput({ label, onLocationSelect }) {
       if (input.length < 2) {
         setSuggestions([]);
         return;
-      }
+      } 
 
       try {
         const res = await fetch(`http://localhost:5000/search_locations?q=${encodeURIComponent(input)}`);

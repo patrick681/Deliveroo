@@ -104,4 +104,8 @@
     transform: translateY(0);
     pointer-events: auto;
   }
-  
+
+.landing-card {
+    margin-right: 40px;
+    margin-bottom: 40px;
+}

@@ -1,0 +1,57 @@
+# Node dependencies
+node_modules/
+dist/
+build/
+
+# Vite
+.vite/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.development
+.env.production
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs and coverage
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+
+# Python stuff
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+*.sqlite3
+instance/
+.env.*.json
+
+# Flask config
+*.db
+*.sqlite3
+.env
+.mypy_cache/
+.flaskenv
+.venv/
+venv/
+pip-wheel-metadata/
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS-generated
+ehthumbs.db
+Icon?
+desktop.ini
